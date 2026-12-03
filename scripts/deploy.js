@@ -5,22 +5,40 @@ const path = require("path");
 async function main() {
   const EnergyData = await hre.ethers.getContractFactory("EnergyData");
   const energyData = await EnergyData.deploy();
-  await energyData.waitForDeployment();
 
-  const addr = await energyData.getAddress();
-  console.log("✅ EnergyData deployed to:", addr);
+  // Wait until deployment is completed (Ethers v5)
+  await energyData.deployed();
 
-  // Save address for other scripts
-  const outDir = path.join(__dirname, "..", "deployments");
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(outDir, "localhost.json"),
-    JSON.stringify({ address: addr }, null, 2)
+  const addr = energyData.address;
+
+  console.log("EnergyData deployed to:", addr);
+
+  // Path to config/contractinfo.json
+  const contractInfoPath = path.join(
+    __dirname,
+    "..",
+    "config",
+    "contractinfo.json"
   );
-  console.log("📝 Address saved to deployments/localhost.json");
+
+  // Read existing contract information
+  const contractInfo = JSON.parse(
+    fs.readFileSync(contractInfoPath, "utf8")
+  );
+
+  // Update contract address
+  contractInfo.address = addr;
+
+  // Save updated contract information
+  fs.writeFileSync(
+    contractInfoPath,
+    JSON.stringify(contractInfo, null, 2)
+  );
+
+  console.log("Contract address updated in config/contractinfo.json");
 }
 
 main().catch((error) => {
-  console.error("❌ Deploy failed:", error);
+  console.error("Deploy failed:", error);
   process.exitCode = 1;
 });

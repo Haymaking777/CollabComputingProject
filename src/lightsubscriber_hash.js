@@ -4,7 +4,7 @@ const { getEnergyContract } = require("../src/contractClient");
 
 // MQTT Configuration
 const BROKER_URL = "mqtt://broker.hivemq.com";
-const TOPIC = "kiwi-smarthome-ac";
+const TOPIC = "kiwi-smarthome";
 
 const client = mqtt.connect(BROKER_URL, {
   connectTimeout: 10000,

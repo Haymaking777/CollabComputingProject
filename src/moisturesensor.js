@@ -4,7 +4,7 @@ const mqtt = require("mqtt");
 const BROKER_URL = "mqtt://broker.hivemq.com";
 
 // Use a specific topic to avoid conflicts with other users
-const TOPIC = "kiwi-smarthome-sprinkler";
+const TOPIC = "kiwi-smarthome";
 
 const client = mqtt.connect(BROKER_URL, {
   connectTimeout: 10000,

@@ -106,6 +106,13 @@ function getEnergyContract() {
   };
 }
 
+async function getCount() {
+  const contract = getContract();
+  const count = await contract.getCount();
+
+  return count.toNumber();
+}
+
 // ---- Verify Blockchain Connection ----
 async function testBlockchainConnection() {
   const { contract, provider, wallet } = getEnergyContract();
@@ -152,5 +159,6 @@ async function testBlockchainConnection() {
 
 module.exports = {
   getEnergyContract,
+  getCount,
   testBlockchainConnection
 };
