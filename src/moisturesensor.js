@@ -16,7 +16,7 @@ client.on("connect", () => {
 
   setInterval(() => {
     const payload = {
-      deviceId: "sensor-002",
+      deviceId: "moisture-sensor",
       moistness: Math.floor(Math.random() * 1000) + 1, // Format: Int Range: 1-1000
       timestamp: new Date().toISOString(),
     };

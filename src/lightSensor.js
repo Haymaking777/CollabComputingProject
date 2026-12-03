@@ -16,7 +16,7 @@ client.on("connect", () => {
 
   setInterval(() => {
     const payload = {
-      deviceId: "sensor-001",
+      deviceId: "light-sensor",
       lightLevel: Math.floor(Math.random() * 1000) + 1, // Format: Integer Range: 1-1000
       timestamp: new Date().toISOString(),
     };
