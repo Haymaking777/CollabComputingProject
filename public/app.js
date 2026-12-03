@@ -81,18 +81,22 @@ async function refresh() {
 
     for (let i = count - 1; i >= start; i--) {
       const rec = await contract.getRecord(i);
-
+     
       const deviceId = rec[0];
-      const dataHash = rec[1];
-      const ts = rec[2].toNumber();
+const sensorData = rec[1].toNumber();
+const dataHash = rec[2];
+const ts = rec[3].toNumber();
 
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${i}</td>
-        <td><span class="pill">${deviceId}</span></td>
-        <td class="hash" title="${dataHash}">${shortHash(dataHash)}</td>
-        <td>${new Date(ts * 1000).toLocaleString()}</td>
-      `;
+const tr = document.createElement("tr");
+
+tr.innerHTML = `
+  <td>${i}</td>
+  <td><span class="pill">${deviceId}</span></td>
+  <td>${sensorData}</td>
+  <td class="hash" title="${dataHash}">${shortHash(dataHash)}</td>
+  <td>${new Date(ts * 1000).toLocaleString()}</td>
+`;
+
       tbody.appendChild(tr);
     }
   } catch (err) {
@@ -104,3 +108,4 @@ async function refresh() {
 }
 
 init();
+
