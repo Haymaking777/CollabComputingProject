@@ -85,7 +85,7 @@ client.on("message", (topic, message) => {
     // Prepare blockchain payload
     const blockchainReadyPayload = {
       deviceId: data.deviceId,
-      sensorData: Number(data.lightLevel),
+      sensorData: Number(data.moistness),
       dataHash: hash,
       receivedAt: new Date().toISOString(),
     };
@@ -96,7 +96,7 @@ client.on("message", (topic, message) => {
       !blockchainReadyPayload.deviceId.trim() ||
       !Number.isInteger(blockchainReadyPayload.sensorData) ||
       blockchainReadyPayload.sensorData < 1 ||
-      blockchainReadyPayload.sensorData > 40
+      blockchainReadyPayload.sensorData > 1001
     ) {
       throw new Error("Invalid sensor data received");
     }
