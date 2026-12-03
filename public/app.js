@@ -60,7 +60,7 @@ async function refresh() {
     } else {
       latestEl.innerHTML = `
         <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
-        <b>Watt:</b> ${latest.latest.watt}<br/>
+        <b>Heat:</b> ${latest.latest.heat}<br/>
         <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
       `;
       updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
