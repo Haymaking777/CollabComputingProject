@@ -57,10 +57,25 @@ async function refresh() {
     if (!latest.latest) {
       latestEl.innerHTML = "<i>No sensor message yet...</i>";
       updEl.textContent = "-";
-    } else {
+    } else if(latest.latest.deviceId == "heat-sensor" ) {
       latestEl.innerHTML = `
         <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
-        <b>Heat:</b> ${latest.latest.heat}${latest.latest.lightLevel}${latest.latest.moistness}<br/>
+        <b>Heat:</b> ${latest.latest.heat}<br/>
+        <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
+      `;
+      updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
+    }else if(latest.latest.deviceId == "light-sensor" ) {
+      latestEl.innerHTML = `
+        <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
+        <b>Light:</b> ${latest.latest.lightLevel}<br/>
+        <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
+      `;
+      updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
+    }
+    else if(latest.latest.deviceId == "moisture-sensor" ) {
+      latestEl.innerHTML = `
+        <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
+        <b>Moisture:</b> ${latest.latest.moistness}<br/>
         <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
       `;
       updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";

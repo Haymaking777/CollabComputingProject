@@ -26,7 +26,7 @@ start "Light Sensor" cmd /k "node src/lightSensor.js"
 echo 6. Starting Light Processor
 start "Light Processor" cmd /k "node src/lightprocessor.js"
 
-timeout /t 2 /nobreak > nul
+timeout /t 1 /nobreak > nul
 
 echo 7. Starting Moisture Sensor
 start "Moisture Sensor" cmd /k "node src/moisturesensor.js"
