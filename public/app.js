@@ -54,32 +54,29 @@ async function refresh() {
     const latestEl = document.getElementById("latestSensor");
     const updEl = document.getElementById("latestUpdatedAt");
 
-    if (!latest.latest) {
-      latestEl.innerHTML = "<i>No sensor message yet...</i>";
-      updEl.textContent = "-";
-    } else if(latest.latest.deviceId == "heat-sensor" ) {
-      latestEl.innerHTML = `
-        <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
-        <b>Heat:</b> ${latest.latest.heat}<br/>
-        <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
-      `;
-      updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
-    }else if(latest.latest.deviceId == "light-sensor" ) {
-      latestEl.innerHTML = `
-        <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
-        <b>Light:</b> ${latest.latest.lightLevel}<br/>
-        <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
-      `;
-      updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
-    }
-    else if(latest.latest.deviceId == "moisture-sensor" ) {
-      latestEl.innerHTML = `
-        <b>Device:</b> <span class="pill">${latest.latest.deviceId}</span><br/>
-        <b>Moisture:</b> ${latest.latest.moistness}<br/>
-        <b>Timestamp:</b> ${new Date(latest.latest.timestamp).toLocaleString()}
-      `;
-      updEl.textContent = latest.updatedAt ? new Date(latest.updatedAt).toLocaleString() : "-";
-    }
+const sensorFields = {
+  "heat-sensor": ["Heat", "heat"],
+  "light-sensor": ["Light", "lightLevel"],
+  "moisture-sensor": ["Moisture", "moistness"]
+};
+
+const sensor = latest.latest;
+const field = sensor && sensorFields[sensor.deviceId];
+
+if (!sensor) {
+  latestEl.innerHTML = "<i>No sensor message yet...</i>";
+  updEl.textContent = "-";
+} else if (field) {
+  latestEl.innerHTML = `
+    <b>Device:</b> <span class="pill">${sensor.deviceId}</span><br/>
+    <b>${field[0]}:</b> ${sensor[field[1]]}<br/>
+    <b>Timestamp:</b> ${new Date(sensor.timestamp).toLocaleString()}
+  `;
+
+  updEl.textContent = latest.updatedAt
+    ? new Date(latest.updatedAt).toLocaleString()
+    : "-";
+}
 
     // Records table
     const tbody = document.getElementById("records");
