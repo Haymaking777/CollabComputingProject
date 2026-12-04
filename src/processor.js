@@ -83,23 +83,32 @@ client.on("message", (topic, message) => {
       .digest("hex");
 
     // Prepare blockchain payload
-    const blockchainReadyPayload = {
+    if (data.deviceId == "heat-sensor"){
+    var blockchainReadyPayload = {
       deviceId: data.deviceId,
       sensorData: Number(data.heat),
       dataHash: hash,
       receivedAt: new Date().toISOString(),
     };
+  } else if (data.deviceId == "light-sensor")
+    {
+    var blockchainReadyPayload = {
+      deviceId: data.deviceId,
+      sensorData: Number(data.lightLevel),
+      dataHash: hash,
+      receivedAt: new Date().toISOString(),
+    };}
+    else if (data.deviceId == "moisture-sensor")
+    {
+    var blockchainReadyPayload = {
+      deviceId: data.deviceId,
+      sensorData: Number(data.moistness),
+      dataHash: hash,
+      receivedAt: new Date().toISOString(),
+    };}
 
-    // Validate incoming data
-    if (
-      typeof blockchainReadyPayload.deviceId !== "string" ||
-      !blockchainReadyPayload.deviceId.trim() ||
-      !Number.isInteger(blockchainReadyPayload.sensorData) ||
-      blockchainReadyPayload.sensorData < 1 ||
-      blockchainReadyPayload.sensorData > 40
-    ) {
-      throw new Error("Invalid sensor data received");
-    }
+
+  
 
     console.log("\n📥 Data received:");
     console.log(data);

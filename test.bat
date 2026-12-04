@@ -16,22 +16,17 @@ timeout /t 5 /nobreak > nul
 echo 3. Starting Heat Sensor...
 start "Heat Sensor" cmd /k "node src/heatsensor.js"
 
-echo 4. Starting Heat Processor...
-start "Heat Processor" cmd /k "node src/heatprocessor.js"
-
 timeout /t 2 /nobreak > nul
-echo 5. Starting Light Sensor
+echo 4. Starting Light Sensor
 start "Light Sensor" cmd /k "node src/lightSensor.js"
-
-echo 6. Starting Light Processor
-start "Light Processor" cmd /k "node src/lightprocessor.js"
 
 timeout /t 1 /nobreak > nul
 
-echo 7. Starting Moisture Sensor
+echo 5. Starting Moisture Sensor
 start "Moisture Sensor" cmd /k "node src/moisturesensor.js"
 
-echo 8. Starting Moisture Processor
-start "Moisture Processor" cmd /k "node src/moistprocessor.js"
+echo 6. Starting Processor...
+start " Processor" cmd /k "node src/processor.js"
 
+echo Starting server...
 start "server.js" cmd /k "node server.js"
