@@ -30,3 +30,6 @@ start " Processor" cmd /k "node src/processor.js"
 
 echo Starting server...
 start "server.js" cmd /k "node server.js"
+
+echo Start testStore
+start "testStore.js" cmd /k "npx hardhat run scripts/testStore.js --network localhost"
