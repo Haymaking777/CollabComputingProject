@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Energy IoT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>⚡ Smart Energy IoT Dashboard</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <div class="stat">
+          <b>Latest Block</b>
+          <span id="block">-</span>
+        </div>
+        <div class="stat">
+          <b>Total Records (on-chain)</b>
+          <span id="count">-</span>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:10px;">
+        Contract: <span id="contractAddr">-</span>
+      </div>
+      <div class="err" id="chainError" style="margin-top:10px; display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px 0;">Latest Sensor Data (MQTT)</h3>
+      <div id="latestSensor" class="muted">Loading...</div>
+      <div class="muted" style="margin-top:10px;">
+        Updated at: <span id="latestUpdatedAt">-</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 10px 0;">Stored Records (Blockchain)</h3>
+    <div class="muted" style="margin-bottom:10px;">
+      Showing last <span id="shownN">10</span> records
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Device</th>
+          <th>Heat/Light/Moisture</th>
+          <th>Hash</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+  </div>
+
+  <script src="/ethers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
