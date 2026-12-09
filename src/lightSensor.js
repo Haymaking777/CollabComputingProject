@@ -4,11 +4,11 @@ const mqtt = require("mqtt");
 const BROKER_URL = "mqtt://broker.hivemq.com";
 
 // Use a specific topic to avoid conflicts with other users
-const TOPIC = "kiwi-smarthome-light";
+const TOPIC = "kiwi-smarthome";
 
 const client = mqtt.connect(BROKER_URL, {
-  connectTimeout: 10_000,
-  reconnectPeriod: 2_000,
+  connectTimeout: 10000,
+  reconnectPeriod: 2000,
 });
 
 client.on("connect", () => {
@@ -16,8 +16,8 @@ client.on("connect", () => {
 
   setInterval(() => {
     const payload = {
-      deviceId: "sensor-001",
-      lightlevel: Math.floor(Math.random() * 1000) + 1, // 1..1000
+      deviceId: "light-sensor",
+      lightLevel: Math.floor(Math.random() * 1000) + 1, // Format: Integer Range: 1-1000
       timestamp: new Date().toISOString(),
     };
 
