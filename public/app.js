@@ -121,3 +121,19 @@ tr.innerHTML = `
 
 init();
 
+// button functionality
+
+const sidebarButtons = document.querySelectorAll(".sidebarbutton");
+
+sidebarButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        // Remove active state from all buttons
+        sidebarButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Set clicked button as active
+        button.classList.add("active");
+    });
+});

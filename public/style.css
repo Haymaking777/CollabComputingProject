@@ -1,23 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
 
 body {
     font-family: system-ui, Arial;
     margin: 24px;
-    background: #fafafa;
-    color: #111;
+    background: #26313D;
+    color: #F5F7FA;
 }
 
-h2 {
-    margin: 0 0 16px 0;
+h4 {
+    font-family:'Montserrat', sans-serif;
+    letter-spacing: 5%;
+}
+
+.sidebarbutton {
+    margin: 1rem 3rem 1rem 1rem;
+    
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 24px;
+
+    width: 90%;
+    padding: 24px 28px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: transparent;
+    color: #f1f3f7;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Icon sizing */
+.sidebarbutton img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Hover effect */
+.sidebarbutton:hover {
+    background-color: #1a222d;
+}
+
+/* Active button */
+.sidebarbutton.active {
+    background-color: #1a222d;
+}
+
+/* Active icon */
+.sidebarbutton.active img {
+    filter: brightness(0) saturate(100%)
+            invert(79%) sepia(70%)
+            saturate(500%) hue-rotate(32deg);
 }
 
 .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid:
+    "sidebar body body" 1fr
+    / 15% 1fr;
+    grid-template-columns: 1fr 6fr;
+    gap: 8px;
     margin-bottom: 16px;
+}
+
+.sidebar { 
+    grid-area: sidebar; 
+    background-color: #121820;
+}
+
+.logoAndName{
+    display:flex;
+}
+.body{
+    
+    grid-area: body;
+     background: #fff;
+    border: 1px solid #e6e6e6;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
 }
 
 .card {

@@ -7,9 +7,45 @@
 </head>
 <body>
 
-  <h2>⚡ Smart Energy IoT Dashboard</h2>
+  
 
   <div class="grid">
+    <div class="sidebar">
+      <div class="logoAndName">
+      <svg width="60" height="60" viewBox="-20 -20 180 180">
+  <!-- Base green -->
+ <circle cx="60" cy="60" r="65" fill=#B8F34A />
+ <!-- small green circle no fill -->
+ <circle
+  cx="60"cy="60"r="50"fill="none" stroke="#84af3a"stroke-width="5"
+/>
+  <!-- Sun rays -->
+<g stroke="black" stroke-width="8" stroke-linecap="round">
+  <line x1="60" y1="25" x2="60" y2="35" />
+  <line x1="60" y1="85" x2="60" y2="95" />
+  <line x1="25" y1="60" x2="35" y2="60" />
+  <line x1="85" y1="60" x2="95" y2="60" />
+
+  <line x1="35" y1="35" x2="42" y2="42" />
+  <line x1="78" y1="78" x2="85" y2="85" />
+  <line x1="78" y1="42" x2="85" y2="35" />
+  <line x1="35" y1="85" x2="42" y2="78" />
+</g>
+
+<!-- Center -->
+<circle cx="60" cy="60" r="15" fill="black" />
+</svg>
+      <div style="-ms-transform-origin-y: 15px;">
+      <h4 style="font-weight: bold; margin: 5px 0 3px 0;">KIWI</h4>
+      <p style="font-size: small; margin: 0 0 0 0;">Smart Home</p>
+      </div>
+  </div>
+      <button class="sidebarbutton"><img src="./img/Overview.svg" alt=""> Overview</button>
+      <button class="sidebarbutton active"><img src="./img/activityhistory.svg" alt="">Activity History</button>
+      <button class="sidebarbutton"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</button>
+      <button class="sidebarbutton"><img src="./img/systemarchitecture.svg" alt="">System Architecture</button>
+    </div>
+  <div class="body">
     <div class="card">
       <div class="row">
         <div class="stat">
@@ -34,7 +70,8 @@
         Updated at: <span id="latestUpdatedAt">-</span>
       </div>
     </div>
-  </div>
+  
+ 
 
   <div class="card">
     <h3 style="margin:0 0 10px 0;">Stored Records (Blockchain)</h3>
@@ -54,6 +91,8 @@
       </thead>
       <tbody id="records"></tbody>
     </table>
+     </div>
+    </div>
   </div>
 
   <script src="/ethers.js"></script>
