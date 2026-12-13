@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
 
+
 body {
     font-family: system-ui, Arial;
-    margin: 24px;
+    margin: 0;
     background: #26313D;
     color: #F5F7FA;
+  
 }
 
 h4 {
@@ -19,7 +21,7 @@ h4 {
     align-items: center;
     gap: 24px;
 
-    width: 90%;
+    width: 100%;
     padding: 24px 28px;
 
     border: none;
@@ -61,20 +63,32 @@ h4 {
             invert(79%) sepia(70%)
             saturate(500%) hue-rotate(32deg);
 }
-
 .grid {
     display: grid;
-    grid:
-    "sidebar body body" 1fr
-    / 15% 1fr;
-    grid-template-columns: 1fr 6fr;
-    gap: 8px;
-    margin-bottom: 16px;
+    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-areas: "sidebar body";
+
+    gap: 0;
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    min-height: 100vh;
 }
 
-.sidebar { 
-    grid-area: sidebar; 
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    grid-area: sidebar;
+
     background-color: #121820;
+
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    padding: 20px;
 }
 
 .logoAndName{
