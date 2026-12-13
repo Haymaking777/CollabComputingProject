@@ -15,14 +15,15 @@ h4 {
 }
 
 .sidebarbutton {
-    margin: 1rem 3rem 1rem 1rem;
-    
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 15px;
 
     width: 100%;
-    padding: 24px 28px;
+    box-sizing: border-box;
+
+    margin: 8px 0;
+    padding: 16px 10px;
 
     border: none;
     border-radius: 20px;
@@ -39,7 +40,47 @@ h4 {
     transition: background-color 0.2s ease;
 }
 
-/* Icon sizing */
+.sidebarbutton img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebarbutton:hover {
+    background-color: #1a222d;
+}
+
+.sidebarbutton.active {
+    background-color: #1a222d;
+}
+
+.sidebarbutton {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 8px 0;
+    padding: 16px 10px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: transparent;
+    color: #f1f3f7;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
 .sidebarbutton img {
     width: 20px;
     height: 20px;
@@ -65,7 +106,7 @@ h4 {
 }
 .grid {
     display: grid;
-    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-columns: 232px minmax(0, 1fr);
     grid-template-areas: "sidebar body";
 
     gap: 0;
@@ -88,7 +129,9 @@ h4 {
     min-height: 100vh;
     box-sizing: border-box;
 
-    padding: 20px;
+    padding: 5%;
+
+    border-radius: 12px;
 }
 
 .logoAndName{
