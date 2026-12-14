@@ -2,11 +2,13 @@
 
 *{
     font-family:'Poppins', sans-serif;
+    color: #f1f3f7;
+   
 }
+
 body {
     margin: 0;
-    background: #26313D;
-    color: #F5F7FA;
+     background: #0b0f14;
   
 }
 
@@ -108,7 +110,8 @@ h4 {
 .grid {
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr);
-    grid-template-areas: "sidebar body";
+    grid-template-rows: 10vh;
+    grid-template-areas: "sidebar header" "sidebar body";
 
     gap: 0;
     margin: 0;
@@ -116,6 +119,12 @@ h4 {
 
     width: 100%;
     min-height: 100vh;
+}
+
+.header{
+    height: 10vh;
+    background: #0b0f14;
+
 }
 
 .sidebar {
@@ -133,6 +142,7 @@ h4 {
     padding: 5%;
 
     border-radius: 12px;
+    border: 1px solid #26313D;
 }
 
 .logoAndName{
@@ -141,16 +151,15 @@ h4 {
 .body{
     
     grid-area: body;
-     background: #fff;
-    border: 1px solid #e6e6e6;
+     background: #0b0f14;
+    border-top: 1px solid #26313D;
     padding: 16px;
-    border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
 }
 
 .card {
-    background: #fff;
-    border: 1px solid #e6e6e6;
+    background: #171e27;
+    border: 1px solid #26313D;
     padding: 16px;
     border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .04);

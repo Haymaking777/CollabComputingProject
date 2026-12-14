@@ -37,7 +37,7 @@
 </svg>
       <div style="-ms-transform-origin-y: 15px;">
       <h4 style="font-weight: bold; margin: 5px 0 3px 0;">KIWI</h4>
-      <p style="font-size: small; margin: 0 0 0 0;">Smart Home</p>
+      <p style="font-size: small; margin: 0 0 0 0; color: #94A3B8;">Smart Home</p>
       </div>
   </div>
   <!--sidebar buttons -->
@@ -45,6 +45,13 @@
       <button class="sidebarbutton" id="activityhistory"><img src="./img/activityhistory.svg" alt="">Activity History</button>
       <button class="sidebarbutton" id="blockchainexplorer"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</button>
       <button class="sidebarbutton" id="systemarchitecture"><img src="./img/systemarchitecture.svg" alt="">System Architecture</button>
+    </div>
+    <div class="header" style="display: flex; justify-content:flex-start;">
+      <div class="title" style="display: flex; flex-direction:column; margin-right: 40vw;"><h4 style="font-size:medium; margin: 10px 0 0 30px;">Overview</h4> 
+      <p style="margin: 0 0 0 30px;" class="muted">KIWI Smart Home</p>
+      </div>
+      <p id="today" class="muted" style="font-size:smaller; margin-top:1.5rem; justify-content: right;"></p>
+
     </div>
   <div class="body">
 
@@ -100,6 +107,14 @@
 
   <script src="/ethers.js"></script>
   <script src="app.js"></script>
+  <script>
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, '0');
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const year = today.getFullYear();
+
+  document.getElementById('today').textContent = `${year}-${month}-${day}`;
+</script>
   
 </body>
 </html>

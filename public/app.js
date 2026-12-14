@@ -124,6 +124,7 @@ init();
 // button functionality
 
 const sidebarButtons = document.querySelectorAll(".sidebarbutton");
+const title = document.querySelector('.header h4');
 
 sidebarButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -135,6 +136,9 @@ sidebarButtons.forEach(button => {
 
         // Set clicked button as active
         button.classList.add("active");
+
+           // Change header title to the button's text
+        title.textContent = button.textContent;
     });
 });
 
