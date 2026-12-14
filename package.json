@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/Haymaking777/CollabComputingProject#readme",
   "dependencies": {
+    "chart.js": "^4.6.3",
     "express": "^5.3.0",
     "mqtt": "^5.17.0"
   },

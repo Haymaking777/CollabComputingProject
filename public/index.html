@@ -40,13 +40,16 @@
       <p style="font-size: small; margin: 0 0 0 0;">Smart Home</p>
       </div>
   </div>
-      <button class="sidebarbutton"><img src="./img/Overview.svg" alt=""> Overview</button>
-      <button class="sidebarbutton active"><img src="./img/activityhistory.svg" alt="">Activity History</button>
-      <button class="sidebarbutton"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</button>
-      <button class="sidebarbutton"><img src="./img/systemarchitecture.svg" alt="">System Architecture</button>
+  <!--sidebar buttons -->
+      <button class="sidebarbutton active" id="overview"><img src="./img/Overview.svg" alt=""> Overview</button>
+      <button class="sidebarbutton" id="activityhistory"><img src="./img/activityhistory.svg" alt="">Activity History</button>
+      <button class="sidebarbutton" id="blockchainexplorer"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</button>
+      <button class="sidebarbutton" id="systemarchitecture"><img src="./img/systemarchitecture.svg" alt="">System Architecture</button>
     </div>
   <div class="body">
+
     <div class="card">
+      
       <div class="row">
         <div class="stat">
           <b>Latest Block</b>
@@ -97,5 +100,6 @@
 
   <script src="/ethers.js"></script>
   <script src="app.js"></script>
+  
 </body>
 </html>
