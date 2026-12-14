@@ -2,6 +2,13 @@ let provider;
 let contract;
 
 const MAX_ROWS = 10;
+const MAX_CHART_POINTS = 30;
+const sensorHistory = new Map();
+const sensorChartColors = {
+  "heat-sensor": "#e88739",
+  "light-sensor": "#e2b945",
+  "moisture-sensor": "#2eb9e8"
+};
 
 function shortHash(h) {
   if (!h || typeof h !== "string") return "-";
@@ -18,6 +25,101 @@ function clearError() {
   const el = document.getElementById("chainError");
   el.style.display = "none";
   el.textContent = "";
+}
+
+function drawSensorChart(deviceId) {
+  const canvas = document.querySelector(`[data-sensor-chart="${deviceId}"]`);
+  const samples = sensorHistory.get(deviceId);
+  if (!canvas || !samples || !samples.length) return;
+
+  const bounds = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.max(1, bounds.width);
+  const height = Math.max(1, bounds.height);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  context.scale(ratio, ratio);
+  context.clearRect(0, 0, width, height);
+
+  const values = samples.map((sample) => sample.value);
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (min === max) {
+    min -= 1;
+    max += 1;
+  }
+  const inset = 3;
+  const plotHeight = height - inset * 2;
+  const plotWidth = width - inset * 2;
+
+  context.beginPath();
+  samples.forEach((sample, index) => {
+    const x = inset + (samples.length === 1 ? plotWidth : index * plotWidth / (samples.length - 1));
+    const y = inset + (max - sample.value) * plotHeight / (max - min);
+    if (index === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  });
+  context.strokeStyle = sensorChartColors[deviceId];
+  context.lineWidth = 2;
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.stroke();
+}
+
+async function updateSensorCharts() {
+  const response = await fetch("/sensor-readings");
+  if (!response.ok) throw new Error(`Sensor chart request failed (${response.status}).`);
+  const result = await response.json();
+  const readingIds = {
+    "heat-sensor": "heatReading",
+    "light-sensor": "lightReading",
+    "moisture-sensor": "moistureReading"
+  };
+
+  Object.entries(readingIds).forEach(([deviceId, elementId]) => {
+    const samples = result.readings[deviceId] || [];
+    const points = samples
+      .filter((sample) => Number.isFinite(Number(sample.value)))
+      .slice(-MAX_CHART_POINTS);
+    if (!points.length) return;
+
+    sensorHistory.set(deviceId, points);
+    const latest = points[points.length - 1].value;
+    document.getElementById(elementId).textContent =
+      deviceId === "heat-sensor" ? `${latest}°C` : String(latest);
+    drawSensorChart(deviceId);
+  });
+}
+
+async function updateHomeState() {
+  const response = await fetch("/home-state");
+  if (!response.ok) throw new Error(`Home automation status request failed (${response.status}).`);
+  const state = await response.json();
+  const roomStates = [
+    ["airConditionerState", state.airConditioner, "AC"],
+    ["sprinklerState", state.sprinkler, "Sprinkler"],
+    ["lampState", state.lamp, "Lamp"]
+  ];
+
+  roomStates.forEach(([elementId, device, label]) => {
+    const element = document.getElementById(elementId);
+    if (device.on === null) {
+      element.textContent = `Waiting for ${label.toLowerCase()} sensor`;
+      element.classList.remove("state-on", "state-off");
+      return;
+    }
+
+    const status = device.on ? "ON" : "OFF";
+    const reading = elementId === "airConditionerState"
+      ? `${device.reading}°C`
+      : `${(device.reading / 10).toFixed(1)}%`;
+    element.textContent = `${label} ${status} · ${reading}`;
+    element.classList.toggle("state-on", device.on);
+    element.classList.toggle("state-off", !device.on);
+  });
 }
 
 async function init() {
@@ -51,6 +153,7 @@ async function refresh() {
 
     // Latest sensor (MQTT, served from server cache)
     const latest = await fetch("/latest-sensor").then(r => r.json());
+    if (!latest || latest.error) throw new Error("Could not load the latest sensor reading.");
     const latestEl = document.getElementById("latestSensor");
     const updEl = document.getElementById("latestUpdatedAt");
 
@@ -62,10 +165,17 @@ const sensorFields = {
 
 const sensor = latest.latest;
 const field = sensor && sensorFields[sensor.deviceId];
+const headerReading = document.getElementById("headerLastReading");
+
+if (sensor && field) {
+  const sensorValue = Number(sensor[field[1]]);
+  if (!Number.isFinite(sensorValue)) throw new Error("Latest sensor payload has an invalid reading.");
+}
 
 if (!sensor) {
   latestEl.innerHTML = "<i>No sensor message yet...</i>";
   updEl.textContent = "-";
+  if (headerReading) headerReading.textContent = "--";
 } else if (field) {
   latestEl.innerHTML = `
     <b>Device:</b> <span class="pill">${sensor.deviceId}</span><br/>
@@ -76,7 +186,14 @@ if (!sensor) {
   updEl.textContent = latest.updatedAt
     ? new Date(latest.updatedAt).toLocaleString()
     : "-";
+  if (headerReading) {
+    headerReading.textContent = latest.updatedAt
+      ? new Date(latest.updatedAt).toLocaleTimeString()
+      : "--";
+  }
 }
+
+    await Promise.all([updateSensorCharts(), updateHomeState()]);
 
     // Records table
     const tbody = document.getElementById("records");
@@ -84,7 +201,7 @@ if (!sensor) {
 
     if (count === 0) {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td colspan="4" class="muted">No on-chain records yet.</td>`;
+      tr.innerHTML = `<td colspan="5" class="muted">No on-chain records yet.</td>`;
       tbody.appendChild(tr);
       return;
     }
@@ -113,32 +230,9 @@ tr.innerHTML = `
     }
   } catch (err) {
     console.error("Refresh error:", err);
-    showError(
-      "Failed to read from local blockchain. Make sure Hardhat node is running and contractInfo.json has the latest deployed address."
-    );
+    showError(`Failed to refresh dashboard data: ${err.message}`);
   }
 }
 
 init();
-
-// button functionality
-
-const sidebarButtons = document.querySelectorAll(".sidebarbutton");
-const title = document.querySelector('.header h4');
-
-sidebarButtons.forEach(button => {
-    button.addEventListener("click", () => {
-
-        // Remove active state from all buttons
-        sidebarButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        // Set clicked button as active
-        button.classList.add("active");
-
-           // Change header title to the button's text
-        title.textContent = button.textContent;
-    });
-});
 

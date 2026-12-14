@@ -3,6 +3,7 @@ const path = require("path");
 const http = require("http");
 const fs = require("fs");
 const mqtt = require("mqtt");
+const { decideAutomation } = require("./src/automation");
 
 const app = express();
 const PORT = 3000;
@@ -14,6 +15,13 @@ const HARDHAT_RPC_PORT = 8545;
 // MQTT (same as sensor/processor)
 const BROKER_URL = "mqtt://broker.hivemq.com";
 const TOPIC = "kiwi-smarthome";
+const SENSOR_ONLINE_WINDOW_MS = 15_000;
+const SENSOR_HISTORY_LIMIT = 60;
+const SENSOR_FIELDS = {
+  "heat-sensor": { field: "heat", min: 1, max: 40 },
+  "light-sensor": { field: "lightLevel", min: 1, max: 1000 },
+  "moisture-sensor": { field: "moistness", min: 1, max: 1000 },
+};
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -86,6 +94,10 @@ app.post("/rpc", (req, res) => {
 // ===== MQTT latest sensor cache (in-memory) =====
 let latestSensor = null;
 let latestSensorUpdatedAt = null;
+const sensorReadings = new Map();
+const sensorHistory = new Map(
+  Object.keys(SENSOR_FIELDS).map((deviceId) => [deviceId, []])
+);
 
 const mqttClient = mqtt.connect(BROKER_URL, {
   connectTimeout: 10_000,
@@ -102,8 +114,26 @@ mqttClient.on("connect", () => {
 
 mqttClient.on("message", (topic, message) => {
   try {
-    latestSensor = JSON.parse(message.toString());
+    const payload = JSON.parse(message.toString());
+    latestSensor = payload;
     latestSensorUpdatedAt = new Date().toISOString();
+    const definition = payload && SENSOR_FIELDS[payload.deviceId];
+    const value = definition && Number(payload[definition.field]);
+    if (
+      definition &&
+      Number.isFinite(value) &&
+      value >= definition.min &&
+      value <= definition.max
+    ) {
+      sensorReadings.set(payload.deviceId, {
+        value,
+        lastSeen: Date.now(),
+        timestamp: latestSensorUpdatedAt,
+      });
+      const history = sensorHistory.get(payload.deviceId);
+      history.push({ value, timestamp: latestSensorUpdatedAt });
+      if (history.length > SENSOR_HISTORY_LIMIT) history.shift();
+    }
   } catch (_) {
     // ignore invalid payloads
   }
@@ -117,6 +147,58 @@ app.get("/latest-sensor", (req, res) => {
     latest: latestSensor,
     updatedAt: latestSensorUpdatedAt,
   });
+});
+
+app.get("/sensor-status", (req, res) => {
+  const now = Date.now();
+  const sensors = Object.fromEntries(
+    Object.keys(SENSOR_FIELDS).map((deviceId) => {
+      const reading = sensorReadings.get(deviceId);
+      const online = Boolean(
+        reading && now - reading.lastSeen <= SENSOR_ONLINE_WINDOW_MS
+      );
+      return [
+        deviceId,
+        {
+          online,
+          lastSeen: reading ? reading.timestamp : null,
+        },
+      ];
+    })
+  );
+  const onlineCount = Object.values(sensors).filter((sensor) => sensor.online).length;
+
+  res.json({
+    sensors,
+    onlineCount,
+    totalCount: Object.keys(SENSOR_FIELDS).length,
+    allOnline: onlineCount === Object.keys(SENSOR_FIELDS).length,
+  });
+});
+
+app.get("/sensor-readings", (req, res) => {
+  res.json({
+    readings: Object.fromEntries(sensorHistory),
+  });
+});
+
+app.get("/home-state", (req, res) => {
+  const now = Date.now();
+  const isFresh = (deviceId) => {
+    const reading = sensorReadings.get(deviceId);
+    return reading && now - reading.lastSeen <= SENSOR_ONLINE_WINDOW_MS
+      ? reading
+      : null;
+  };
+  const heat = isFresh("heat-sensor");
+  const moisture = isFresh("moisture-sensor");
+  const light = isFresh("light-sensor");
+
+  res.json(decideAutomation({
+    heat: heat ? heat.value : null,
+    moisture: moisture ? moisture.value : null,
+    light: light ? light.value : null,
+  }));
 });
 
 app.listen(PORT, () => {

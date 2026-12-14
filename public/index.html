@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Smart Energy IoT Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIWI Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  
+<body data-page="overview">
 
   <div class="grid">
     <div class="sidebar">
@@ -41,80 +40,141 @@
       </div>
   </div>
   <!--sidebar buttons -->
-      <button class="sidebarbutton active" id="overview"><img src="./img/Overview.svg" alt=""> Overview</button>
-      <button class="sidebarbutton" id="activityhistory"><img src="./img/activityhistory.svg" alt="">Activity History</button>
-      <button class="sidebarbutton" id="blockchainexplorer"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</button>
-      <button class="sidebarbutton" id="systemarchitecture"><img src="./img/systemarchitecture.svg" alt="">System Architecture</button>
+      <a class="sidebarbutton active" href="/" aria-current="page"><img src="./img/Overview.svg" alt=""> Overview</a>
+      <a class="sidebarbutton" href="/activity-history.html"><img src="./img/activityhistory.svg" alt="">Activity History</a>
+      <a class="sidebarbutton" href="/blockchain-explorer.html"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</a>
+      <a class="sidebarbutton" href="/system-architecture.html"><img src="./img/systemarchitecture.svg" alt="">System Architecture</a>
     </div>
-    <div class="header" style="display: flex; justify-content:flex-start;">
-      <div class="title" style="display: flex; flex-direction:column; margin-right: 40vw;"><h4 style="font-size:medium; margin: 10px 0 0 30px;">Overview</h4> 
-      <p style="margin: 0 0 0 30px;" class="muted">KIWI Smart Home</p>
+    <header class="header">
+      <div class="title">
+        <h1>Overview</h1>
+        <p class="muted">KIWI Smart Home</p>
       </div>
-      <p id="today" class="muted" style="font-size:smaller; margin-top:1.5rem; justify-content: right;"></p>
+      <div class="header-meta">
+        <span id="today" class="muted"></span>
+        <span class="muted">Last reading: <span id="headerLastReading">--</span></span>
+      </div>
+    </header>
+  <main class="body">
+    <div class="dashboard">
+      <section class="overview-grid">
+        <article class="card home-card">
+          <div class="section-heading">
+            <div>
+              <h2>Home, live</h2>
+              <p class="muted">Current room and device status.</p>
+            </div>
+            <span class="status-pill"><span class="status-dot"></span> Demo status</span>
+          </div>
 
-    </div>
-  <div class="body">
+          <div class="room-map" aria-label="Home room overview">
+            <div class="room room-living">
+              <span class="room-name">Living room</span>
+              <span class="room-state" id="lampState" aria-live="polite">Waiting for light reading</span>
+            </div>
+            <div class="room room-kitchen">
+              <span class="room-name">Kitchen</span>
+              <span class="room-state" id="airConditionerState" aria-live="polite">Waiting for temperature</span>
+            </div>
+            <div class="room room-garden">
+              <span class="room-name">Garden</span>
+              <span class="room-state" id="sprinklerState" aria-live="polite">Waiting for moisture reading</span>
+            </div>
+          </div>
 
-    <div class="card">
-      
-      <div class="row">
-        <div class="stat">
-          <b>Latest Block</b>
-          <span id="block">-</span>
+          <div class="home-stats">
+            <div class="home-stat">
+              <strong id="block">-</strong>
+              <span>Latest blockchain block</span>
+            </div>
+            <div class="home-stat">
+              <strong id="count">-</strong>
+              <span>Records stored on-chain</span>
+            </div>
+            <div class="home-stat">
+              <strong>3</strong>
+              <span>Connected sensor types</span>
+            </div>
+          </div>
+          <div class="muted contract-line">Contract <span id="contractAddr">-</span></div>
+          <div class="err" id="chainError" style="display:none;"></div>
+        </article>
+
+        <div class="device-stack">
+          <article class="card device-card light-device">
+            <div class="device-heading">
+              <span class="device-icon">☼</span>
+              <div><h3>Light sensor</h3><p class="muted">Input level · 1–1000</p></div>
+              <span class="device-tag">LIVE</span>
+            </div>
+            <strong class="device-reading" id="lightReading">Waiting for reading</strong>
+            <canvas class="sparkline" data-sensor-chart="light-sensor" role="img" aria-label="Recent light sensor input values"></canvas>
+          </article>
+
+          <article class="card device-card heat-device">
+            <div class="device-heading">
+              <span class="device-icon">♨</span>
+              <div><h3>Heat sensor</h3><p class="muted">Temperature · °C</p></div>
+              <span class="device-tag">LIVE</span>
+            </div>
+            <strong class="device-reading" id="heatReading">Waiting for reading</strong>
+            <canvas class="sparkline" data-sensor-chart="heat-sensor" role="img" aria-label="Recent heat sensor input values"></canvas>
+          </article>
+
+          <article class="card device-card moisture-device">
+            <div class="device-heading">
+              <span class="device-icon">◆</span>
+              <div><h3>Moisture sensor</h3><p class="muted">Input level · 1–1000</p></div>
+              <span class="device-tag">LIVE</span>
+            </div>
+            <strong class="device-reading" id="moistureReading">Waiting for reading</strong>
+            <canvas class="sparkline" data-sensor-chart="moisture-sensor" role="img" aria-label="Recent moisture sensor input values"></canvas>
+          </article>
         </div>
-        <div class="stat">
-          <b>Total Records (on-chain)</b>
-          <span id="count">-</span>
-        </div>
-      </div>
-      <div class="muted" style="margin-top:10px;">
-        Contract: <span id="contractAddr">-</span>
-      </div>
-      <div class="err" id="chainError" style="margin-top:10px; display:none;"></div>
-    </div>
+      </section>
 
-    <div class="card">
-      <h3 style="margin:0 0 10px 0;">Latest Sensor Data (MQTT)</h3>
-      <div id="latestSensor" class="muted">Loading...</div>
-      <div class="muted" style="margin-top:10px;">
-        Updated at: <span id="latestUpdatedAt">-</span>
-      </div>
+      <section class="lower-grid">
+        <article class="card readings-card">
+          <div class="section-heading compact-heading">
+            <div>
+              <h2>Latest sensor reading</h2>
+              <p class="muted">Live data received over MQTT</p>
+            </div>
+            <span class="live-label"><span class="status-dot"></span> LIVE</span>
+          </div>
+          <div id="latestSensor" class="sensor-details muted">Loading sensor data...</div>
+          <div class="updated-line">Updated <span id="latestUpdatedAt">-</span></div>
+        </article>
+        <article class="card activity-card">
+          <div class="section-heading compact-heading">
+            <div>
+              <h2>Recent activity</h2>
+              <p class="muted">Last <span id="shownN">10</span> blockchain records</p>
+            </div>
+            <span class="activity-label">ON-CHAIN</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Device</th>
+                  <th>Reading</th>
+                  <th>Hash</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
     </div>
-  
- 
-
-  <div class="card">
-    <h3 style="margin:0 0 10px 0;">Stored Records (Blockchain)</h3>
-    <div class="muted" style="margin-bottom:10px;">
-      Showing last <span id="shownN">10</span> records
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Device</th>
-          <th>Heat/Light/Moisture</th>
-          <th>Hash</th>
-          <th>Timestamp</th>
-        </tr>
-      </thead>
-      <tbody id="records"></tbody>
-    </table>
-     </div>
-    </div>
-  </div>
+  </main>
 
   <script src="/ethers.js"></script>
   <script src="app.js"></script>
-  <script>
-  const today = new Date();
-  const day = String(today.getDate()).padStart(2, '0');
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const year = today.getFullYear();
-
-  document.getElementById('today').textContent = `${year}-${month}-${day}`;
-</script>
+  <script src="pages.js"></script>
   
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blockchain Explorer | KIWI Smart Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="blockchain-explorer">
+  <div class="grid">
+    <aside class="sidebar">
+      <div class="logoAndName">
+        <svg width="40" height="40" viewBox="-20 -20 180 180" aria-hidden="true">
+          <circle cx="60" cy="60" r="65" fill="#B8F34A"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#84af3a" stroke-width="5"/>
+          <g stroke="black" stroke-width="8" stroke-linecap="round">
+            <line x1="60" y1="25" x2="60" y2="35"/><line x1="60" y1="85" x2="60" y2="95"/>
+            <line x1="25" y1="60" x2="35" y2="60"/><line x1="85" y1="60" x2="95" y2="60"/>
+            <line x1="35" y1="35" x2="42" y2="42"/><line x1="78" y1="78" x2="85" y2="85"/>
+            <line x1="78" y1="42" x2="85" y2="35"/><line x1="35" y1="85" x2="42" y2="78"/>
+          </g>
+          <circle cx="60" cy="60" r="15" fill="black"/>
+        </svg>
+        <div><h4>KIWI</h4><p>Smart Home</p></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="sidebarbutton" href="/"><img src="./img/Overview.svg" alt="">Overview</a>
+        <a class="sidebarbutton" href="/activity-history.html"><img src="./img/activityhistory.svg" alt="">Activity History</a>
+        <a class="sidebarbutton active" href="/blockchain-explorer.html" aria-current="page"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</a>
+        <a class="sidebarbutton" href="/system-architecture.html"><img src="./img/systemarchitecture.svg" alt="">System Architecture</a>
+      </nav>
+    </aside>
+    <header class="header">
+      <div class="title"><h1>Blockchain Explorer</h1><p class="muted">Inspect stored sensor records and their hashes.</p></div>
+      <div class="header-meta"><span id="today" class="muted"></span><span class="muted">Local Hardhat network</span></div>
+    </header>
+    <main class="body">
+      <section class="card explorer-card">
+        <div class="explorer-toolbar">
+          <div class="explorer-controls">
+            <label class="search-control"><span class="sr-only">Search records</span><input id="recordSearch" type="search" placeholder="Search hash, device, value..."></label>
+            <div class="filter-group" aria-label="Filter by sensor">
+              <button class="filter-chip selected" type="button" data-record-device="all">All</button>
+              <button class="filter-chip" type="button" data-record-device="heat">Heat</button>
+              <button class="filter-chip" type="button" data-record-device="light">Light</button>
+              <button class="filter-chip" type="button" data-record-device="moisture">Moisture</button>
+            </div>
+            <div class="filter-group" aria-label="Filter by verification status">
+              <button class="filter-chip selected" type="button" data-record-status="all">Any status</button>
+              <button class="filter-chip" type="button" data-record-status="verified">Format valid</button>
+              <button class="filter-chip" type="button" data-record-status="unchecked">Not checked</button>
+            </div>
+          </div>
+          <button id="verifyAll" class="button-primary" type="button">✓ Verify all</button>
+        </div>
+        <p id="explorerMessage" class="page-message muted" role="status">Connecting to the local blockchain...</p>
+        <div class="table-wrap explorer-table-wrap">
+          <table class="data-table explorer-table">
+            <thead><tr><th>Record</th><th>Timestamp</th><th>Event</th><th>SHA-256 hash</th><th>Verification</th><th>Actions</th></tr></thead>
+            <tbody id="recordRows"><tr><td colspan="6" class="muted">Loading records...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="recordPageLabel" class="muted">Page 1</span>
+          <div><button id="previousPage" class="page-button" type="button" disabled>Previous</button><button id="nextPage" class="page-button" type="button" disabled>Next</button></div>
+        </div>
+        <p class="muted demo-note">Hash verification checks the stored digest format only; the original MQTT payload is not stored on-chain.</p>
+      </section>
+      <dialog id="recordDialog" class="record-dialog">
+        <div class="dialog-heading"><h2>Record details</h2><button id="closeRecordDialog" class="page-button" type="button">Close</button></div>
+        <pre id="recordDetails"></pre>
+      </dialog>
+    </main>
+  </div>
+  <script src="/ethers.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

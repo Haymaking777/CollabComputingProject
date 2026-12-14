@@ -30,7 +30,7 @@ client.on("connect", () => {
         console.log("📤 Published:", message);
       }
     });
-  }, 5000);
+  }, 8000);
 });
 
 client.on("reconnect", () => console.log("🔄 Reconnecting..."));

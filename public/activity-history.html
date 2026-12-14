@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity History | KIWI Smart Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="activity-history">
+  <div class="grid">
+    <aside class="sidebar">
+      <div class="logoAndName">
+        <svg width="40" height="40" viewBox="-20 -20 180 180" aria-hidden="true">
+          <circle cx="60" cy="60" r="65" fill="#B8F34A"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#84af3a" stroke-width="5"/>
+          <g stroke="black" stroke-width="8" stroke-linecap="round">
+            <line x1="60" y1="25" x2="60" y2="35"/><line x1="60" y1="85" x2="60" y2="95"/>
+            <line x1="25" y1="60" x2="35" y2="60"/><line x1="85" y1="60" x2="95" y2="60"/>
+            <line x1="35" y1="35" x2="42" y2="42"/><line x1="78" y1="78" x2="85" y2="85"/>
+            <line x1="78" y1="42" x2="85" y2="35"/><line x1="35" y1="85" x2="42" y2="78"/>
+          </g>
+          <circle cx="60" cy="60" r="15" fill="black"/>
+        </svg>
+        <div><h4>KIWI</h4><p>Smart Home</p></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="sidebarbutton" href="/"><img src="./img/Overview.svg" alt="">Overview</a>
+        <a class="sidebarbutton active" href="/activity-history.html" aria-current="page"><img src="./img/activityhistory.svg" alt="">Activity History</a>
+        <a class="sidebarbutton" href="/blockchain-explorer.html"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</a>
+        <a class="sidebarbutton" href="/system-architecture.html"><img src="./img/systemarchitecture.svg" alt="">System Architecture</a>
+      </nav>
+    </aside>
+    <header class="header">
+      <div class="title"><h1>Activity History</h1><p class="muted">Automation events derived from stored sensor readings.</p></div>
+      <div class="header-meta"><span id="today" class="muted"></span><span class="muted">Latest record: <span id="lastActivity">--</span></span></div>
+    </header>
+    <main class="body">
+      <section class="card history-card">
+        <div class="filter-toolbar">
+          <div class="filter-group" aria-label="Filter by device">
+            <button class="filter-chip selected" type="button" data-filter-group="device" data-filter-value="all">All devices</button>
+            <button class="filter-chip" type="button" data-filter-group="device" data-filter-value="light">Lighting</button>
+            <button class="filter-chip" type="button" data-filter-group="device" data-filter-value="ac">A/C</button>
+            <button class="filter-chip" type="button" data-filter-group="device" data-filter-value="sprinkler">Sprinkler</button>
+          </div>
+          <div class="filter-group" aria-label="Filter by source">
+            <button class="filter-chip selected" type="button" data-filter-group="source" data-filter-value="all">All sources</button>
+            <button class="filter-chip" type="button" data-filter-group="source" data-filter-value="chain">Local blockchain</button>
+          </div>
+        </div>
+        <p id="historyMessage" class="page-message muted" role="status">Loading on-chain activity...</p>
+        <div class="table-wrap">
+          <table class="data-table history-table">
+            <thead><tr><th>Time</th><th>Room</th><th>Event</th><th>Reading</th><th>Source</th><th>Ledger</th></tr></thead>
+            <tbody id="historyRows"><tr><td colspan="6" class="muted">Waiting for the local blockchain...</td></tr></tbody>
+          </table>
+        </div>
+        <p id="historyCount" class="muted result-count">Loading records...</p>
+        <p class="muted demo-note">Sensor readings are persisted by the EnergyData contract. Appliance events shown here are simulated from those readings.</p>
+      </section>
+    </main>
+  </div>
+  <script src="/ethers.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

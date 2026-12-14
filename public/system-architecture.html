@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Architecture | KIWI Smart Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="system-architecture">
+  <div class="grid">
+    <aside class="sidebar">
+      <div class="logoAndName">
+        <svg width="40" height="40" viewBox="-20 -20 180 180" aria-hidden="true">
+          <circle cx="60" cy="60" r="65" fill="#B8F34A"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#84af3a" stroke-width="5"/>
+          <g stroke="black" stroke-width="8" stroke-linecap="round">
+            <line x1="60" y1="25" x2="60" y2="35"/><line x1="60" y1="85" x2="60" y2="95"/>
+            <line x1="25" y1="60" x2="35" y2="60"/><line x1="85" y1="60" x2="95" y2="60"/>
+            <line x1="35" y1="35" x2="42" y2="42"/><line x1="78" y1="78" x2="85" y2="85"/>
+            <line x1="78" y1="42" x2="85" y2="35"/><line x1="35" y1="85" x2="42" y2="78"/>
+          </g>
+          <circle cx="60" cy="60" r="15" fill="black"/>
+        </svg>
+        <div><h4>KIWI</h4><p>Smart Home</p></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="sidebarbutton" href="/"><img src="./img/Overview.svg" alt="">Overview</a>
+        <a class="sidebarbutton" href="/activity-history.html"><img src="./img/activityhistory.svg" alt="">Activity History</a>
+        <a class="sidebarbutton" href="/blockchain-explorer.html"><img src="./img/blockchainexplorer.svg" alt="">Blockchain Explorer</a>
+        <a class="sidebarbutton active" href="/system-architecture.html" aria-current="page"><img src="./img/systemarchitecture.svg" alt="">System Architecture</a>
+      </nav>
+    </aside>
+    <header class="header">
+      <div class="title"><h1>System Architecture</h1><p class="muted">How sensor readings flow from source to dashboard.</p></div>
+      <div class="header-meta"><span id="today" class="muted"></span><span class="muted">Local reading: --</span></div>
+    </header>
+    <main class="body">
+      <div class="architecture-content">
+        <section class="card flow-card">
+          <div class="section-heading architecture-heading">
+            <div><h2>Data flow</h2><p class="muted">Select a component to see how it contributes to the system.</p></div>
+            <span class="status-pill"><span class="status-dot"></span> Demo stream</span>
+          </div>
+          <div class="flow-diagram" role="group" aria-label="System data flow">
+            <button class="flow-node selected" type="button" data-node="sensors" aria-pressed="true">
+              <span class="node-status"><span id="sensorLed" class="sensor-led" aria-hidden="true"></span><span id="sensorOnlineLabel">Checking sensors...</span></span>
+              <span class="node-icon">⌘</span><strong>Sensor scripts</strong><small>Heat · Light · Moisture</small><span class="node-state">Publisher</span>
+            </button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button class="flow-node" type="button" data-node="broker" aria-pressed="false"><span class="node-icon">⌁</span><strong>MQTT broker</strong><small>HiveMQ · kiwi-smarthome</small><span class="node-state">Message bus</span></button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button class="flow-node" type="button" data-node="processor" aria-pressed="false"><span class="node-icon">▤</span><strong>Processor</strong><small>Map · hash · submit</small><span class="node-state">Node.js</span></button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button class="flow-node" type="button" data-node="contract" aria-pressed="false"><span class="node-icon">ƒ</span><strong>EnergyData</strong><small>Store record fields</small><span class="node-state">Smart contract</span></button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button class="flow-node" type="button" data-node="chain" aria-pressed="false"><span class="node-icon">◈</span><strong>Hardhat chain</strong><small>Local JSON-RPC</small><span class="node-state">Ledger</span></button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button class="flow-node" type="button" data-node="dashboard" aria-pressed="false"><span class="node-icon">▣</span><strong>Dashboard</strong><small>Read records · show latest</small><span class="node-state">Web app</span></button>
+          </div>
+          <div class="flow-return">
+            <span>Latest MQTT cache <small>server.js</small></span><span aria-hidden="true">→</span><span>Dashboard <small>Ethers.js · /rpc</small></span>
+          </div>
+        </section>
+
+        <section class="architecture-details">
+          <article class="card component-card">
+            <div class="section-heading compact-heading">
+              <div><h2 id="componentTitle">Sensor scripts</h2><p class="muted">Selected component</p></div>
+              <span class="table-pill">Publisher</span>
+            </div>
+            <p id="componentDescription" class="component-description">Three MQTT publishers send a reading and timestamp every five seconds. Each payload identifies a heat, light, or moisture sensor.</p>
+            <h3>Responsibilities</h3>
+            <ul id="componentResponsibilities">
+              <li>Publish sensor payloads to the shared MQTT topic.</li>
+              <li>Include a device ID, measurement, and timestamp.</li>
+              <li>Reconnect to the broker after connection loss.</li>
+            </ul>
+          </article>
+          <article class="card interfaces-card">
+            <div class="section-heading compact-heading"><div><h2>Interfaces &amp; source files</h2><p class="muted">Connections used by this project</p></div></div>
+            <dl class="interface-list">
+              <div><dt>Control rules</dt><dd><code>AC ≥28°C · Sprinkler ≤30% · Lamp ≤50%</code></dd></div>
+              <div><dt>MQTT topic</dt><dd><code>kiwi-smarthome</code></dd></div>
+              <div><dt>Broker</dt><dd><code>broker.hivemq.com</code></dd></div>
+              <div><dt>Processor</dt><dd><code>src/processor.js</code></dd></div>
+              <div><dt>Contract</dt><dd><code>contracts/EnergyData.sol</code></dd></div>
+              <div><dt>Local RPC</dt><dd><code>127.0.0.1:8545</code></dd></div>
+              <div><dt>Dashboard API</dt><dd><code>server.js · /latest-sensor · /rpc</code></dd></div>
+            </dl>
+          </article>
+        </section>
+        <p class="muted demo-note">Automation states are simulated in this dashboard; no physical AC, lamp, or sprinkler is connected.</p>
+      </div>
+    </main>
+  </div>
+  <script src="pages.js"></script>
+</body>
+</html>
